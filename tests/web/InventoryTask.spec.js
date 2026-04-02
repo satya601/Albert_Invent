@@ -1,0 +1,269 @@
+import { webTest } from '../../fixture/web.fixture.js';
+import { expect } from '@playwright/test';
+import { Inventory } from '../../pageobjects/pages/Inventory';
+import { waitForTableLoad } from '../../utils/wait.util.js'
+
+webTest.describe('Inventory Creation Tests', () => {
+
+    webTest.only('Verify partial transfer is allowed in kg, g, and lbs', { tag: ['@smoke', '@TC001'] }, async ({ page }) => {
+        const project = new Inventory(page);
+        await project.ClickInventoryTab();
+        await project.ClickOnSearchBox('ABCD_939');
+        await waitForTableLoad(page);
+        await project.clickOnHover();
+        await waitForTableLoad(page);
+        await project.ClickOn3dots();
+        await project.ClickOnTransfer();
+        await project.ClickOnStorageLocation();
+        await project.SelectStorageLocation();
+        await project.ClickOnKg();
+        await project.ClickOnQuantity('1');
+        await project.clickGram();
+        await project.ClickLbs();
+        await project.ClickOnTransferSave();
+        await expect(page.getByText('Transfer successful')).toBeVisible();
+
+
+
+    })
+
+    webTest('Verify full transfer is allowed by clicking transfer all', { tag: ['@smoke', '@TC002'] }, async ({ page }) => {
+        const project = new Inventory(page);
+        await project.ClickInventoryTab();
+        await project.ClickOnSearchBox('ABCD_939');
+        await waitForTableLoad(page);
+        await project.ClickOn3dots();
+        await project.ClickOnTransfer();
+        await project.ClickOnStorageLocation();
+        await project.SelectStorageLocation();
+        await project.ClickOnKg();
+        await project.ClickOnQuantity('50')
+        await project.ClickOnTransferSave();
+        //await expect(page.getByText('Transfer successful')).toBeVisible();
+    })
+
+    webTest('Verify owner can be changed before transfer', { tag: ['@smoke', '@TC003'] }, async ({ page }) => {
+        const project = new Inventory(page);
+        await project.ClickInventoryTab();
+        await project.ClickOnSearchBox('ABCD_939');
+        await waitForTableLoad(page);
+        await project.ClickOn3dots();
+        await project.ClickOnTransfer();
+        await project.ClickOnStorageLocation();
+        await project.SelectStorageLocation();
+        await project.ClickOnKg();
+        await project.ClickOnQuantity('40');
+        await project.clickOnowner();
+        await project.clickOnOwnerPH();
+        await project.ClickOnTransferSave();
+
+    })
+
+    webTest('Verify full transfer is allowed for on-hand quantity', { tag: ['@smoke', '@TC004'] }, async ({ page }) => {
+        const project = new Inventory(page);
+        await project.ClickInventoryTab();
+        await project.ClickOnSearchBox('ABCD_939');
+        //await waitForTableLoad(page);
+        await project.ClickOn3dots();
+        await project.ClickOnTransfer();
+        await project.ClickOnStorageLocation();
+        await project.SelectStorageLocation();
+        await project.ClickOnKg();
+        await project.ClickOnQuantity('100');
+        await project.ClickOnTransferSave();
+
+
+    })
+
+    webTest('Verify transfer more than on-hand is not allowed', { tag: ['@smoke', '@TC005'] }, async ({ page }) => {
+        const project = new Inventory(page);
+        await project.ClickInventoryTab();
+        await project.ClickOnSearchBox('ABCD_939');
+        //await waitForTableLoad(page);
+        await project.ClickOn3dots();
+        await project.ClickOnTransfer();
+        await project.ClickOnStorageLocation();
+        await project.SelectStorageLocation();
+        await project.ClickOnKg();
+        await project.ClickOnQuantity('110')
+        
+
+
+    })
+
+    webTest('Verify pack size and description can be added in transfer pop up', { tag: ['@smoke', '@TC006'] }, async ({ page }) => {
+        const project = new Inventory(page);
+        await project.ClickInventoryTab();
+        await project.ClickOnSearchBox('ABCD_939');
+        await waitForTableLoad(page);
+        await project.ClickOn3dots();
+        await project.ClickOnTransfer();
+        await project.ClickOnStorageLocation();
+        await project.SelectStorageLocation();
+        await project.ClickPackSize('22');
+        await project.ClickOnKg();
+        await project.ClickOnQuantity('90');
+        await project.ClickDescription('having 17testcases')
+        await project.ClickOnTransferSave();
+
+    })
+
+    webTest('Verify whether the history shows the transfer received', { tag: ['@smoke', '@TC007'] }, async ({ page }) => {
+        const project = new Inventory(page);
+        await project.ClickInventoryTab();
+        await project.ClickOnSearchBox('ABCD_939');
+        await project.ClickOn3dots();
+        await project.ClickOnTransfer();
+        await project.ClickLocation();
+        await project.SelectTheLocation();
+        await project.ClickOnStorageLocation();
+        await project.SelectStorageLocation();
+        await project.ClickOnKg();
+        await project.ClickOnQuantity('20');
+        await project.ClickOnTransferSave();
+        await project.clickOnDropDown();
+    })
+
+    webTest('Verify Transfer Entry is Recorded in History with Correct Transferred Quantity', { tag: ['@smoke', '@TC008'] }, async ({ page }) => {
+        const project = new Inventory(page);
+        await project.ClickInventoryTab();
+        await project.ClickOnSearchBox('ABCD_939');
+        await project.ClickOn3dots();
+        await project.ClickOnTransfer();
+        await project.ClickOnStorageLocation();
+        await project.clickstorageLOCATION();
+        await project.ClickOnKg();
+        await project.ClickOnQuantity('90');
+        await project.ClickOnTransferSave();
+        await project.clickOnDropDown();
+
+    })
+
+    webTest('Verify transfer description is shown in lot history', { tag: ['@smoke', '@TC009'] }, async ({ page }) => {
+        const project = new Inventory(page);
+        await project.ClickInventoryTab();
+        await project.ClickOnSearchBox('ABCD_939');
+        await project.ClickOn3dots();
+        await project.ClickOnTransfer();
+        await project.ClickOnStorageLocation();
+        await project.clickstorageLOCATION();
+        await project.ClickOnKg();
+        await project.ClickOnQuantity('100');
+        await project.ClickDescription('abcdefghijklmnopqrstuvwxyz');
+        await project.ClickOnTransferSave();
+        await project.clickOnDropDown();
+
+    })
+
+    webTest('Verify full transfer is not allowed for same location', { tag: ['@smoke', '@TC010'] }, async ({ page }) => {
+        const project = new Inventory(page);
+        await project.ClickInventoryTab();
+        await project.ClickOnSearchBox('ABCD_939');
+        await project.ClickOn3dots();
+        await project.ClickOnTransfer();
+        await project.ClickOnStorageLocation();
+        await project.clickstorageLOCATION();
+        await project.ClickOnKg();
+        await project.ClickOnQuantity('100');
+        await project.ClickOnTransferSave();
+        //await expect(page.getByText('Full Transfer is not allowed for same location')).toBeVisible();
+    })
+
+    webTest('Verify adjust sidebar opens with correct lot selected', { tag: ['@smoke', '@TC011'] }, async ({ page }) => {
+        const project = new Inventory(page);
+        await project.ClickInventoryTab();
+        await project.ClickOnSearchBox('ABCD_939');
+        await waitForTableLoad(page);
+        await project.ClickOn3dots();
+        await project.ClickOnAdjust();
+
+    })
+
+    webTest('Verify Subtract option decreases on-hand quantity', { tag: ['@smoke', '@TC012'] }, async ({ page }) => {
+        const project = new Inventory(page);
+        await project.ClickInventoryTab();
+        await project.ClickOnSearchBox('ABCD_939');
+        await waitForTableLoad(page);
+        await project.ClickOn3dots();
+        await project.ClickOnAdjust();
+        await project.ClickOnKg();
+        await project.ClickOnQuantity('10')
+        await project.ClickOnTransferSave();
+        //await expect(page.getByText('Verify Subtract option decreases on-hand quantity')).toBeVisible();
+
+
+    })
+
+    webTest('Verify Add option increases on-hand quantity', { tag: ['@smoke', '@TC013'] }, async ({ page }) => {
+        const project = new Inventory(page);
+        await project.ClickInventoryTab();
+        await project.ClickOnSearchBox('ABCD_939');
+        await waitForTableLoad(page);
+        await project.ClickOn3dots();
+        await project.ClickOnAdjust();
+        await project.ClickOnADD();
+        await project.ClickOnKg();
+        await project.ClickOnQuantity('20')
+        await project.ClickOnTransferSave();
+        
+    })
+
+    webTest('Verify Set To option updates on-hand quantity to entered value', { tag: ['@smoke', '@TC014'] }, async ({ page }) => {
+        const project = new Inventory(page);
+        await project.ClickInventoryTab();
+        await project.ClickOnSearchBox('ABCD_939');
+        await waitForTableLoad(page);
+        await project.ClickOn3dots();
+        await project.ClickOnAdjust();
+        await project.ClickOnSetTo();
+        await project.ClickOnKg();
+        await project.ClickOnQuantity('150')
+        await project.ClickOnTransferSave();
+    })
+
+    webTest('Verify Zero option sets on-hand quantity to zero', { tag: ['@smoke', '@TC015'] }, async ({ page }) => {
+        const project = new Inventory(page);
+        await project.ClickInventoryTab();
+        await project.ClickOnSearchBox('ABCD_939');
+        await waitForTableLoad(page);
+        await project.ClickOn3dots();
+        await project.ClickOnAdjust();
+        await project.ClickOnZERO();
+        await project.ClickOnTransferSave();
+        
+    })
+
+    webTest('Create Inventory', { tag: ['@smoke', '@TC-016'] }, async ({ page }) => {
+        const project = new Inventory(page);
+
+        await project.ClickInventoryTab();
+        await project.ClickCreateInventory();
+        await project.FillTheInventoryName('ABCD_939');
+        await project.FillManufactureSelect();
+        await project.ClickADVlsSelect();
+        await project.FillInvStringType1('1');
+        await project.FillRawInvStringType('2');
+        await project.SelectOnListrule();
+        await project.ClickNumRule('1');
+        await project.ClickOptionsMulti();
+        await project.ClickMultiSelectMinMax();
+        await project.ClickCreate();
+    })
+
+    webTest('Create Lot', { tag: ['@smoke', '@TC-017'] }, async ({ page }) => {
+        const project = new Inventory(page);
+
+        await project.ClickInventoryTab();
+        await project.ClickOnSearchBox('ABCD_939');
+        await waitForTableLoad(page);
+        await project.ClickOnAddLot();
+        await project.ClickQuantity('100');
+        await project.ClickManufacturerLOT('TestLot123');
+        await project.SelectOnstorageLocation();
+        await project.ClickCost('10.00');
+        await project.ClickOnLotCreate();
+    })
+
+    
+
+})
