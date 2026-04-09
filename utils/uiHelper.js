@@ -67,6 +67,31 @@ class UIHelper {
 
   throw new Error(`Element not visible after ${timeout}ms`);
   }
+
+  async handlePopupAndClose(page, waitTime = 5000) {
+    console.log("Handling popup and closing...");
+    const popup = await page.waitForEvent('popup');
+    await popup.waitForTimeout(waitTime);
+    await popup. Close();
+  }
+ 
+ 
+async maximizeScreen(page) {
+    const viewport = page.viewportSize();
+ 
+    if (!viewport || viewport.width < 1900) {
+      await page.setViewportSize({
+        width: 1920,
+        height: 1080
+      });
+    }
+  }
+
+ 
+
+ 
+  
 }
+
 
 module.exports = { UIHelper };

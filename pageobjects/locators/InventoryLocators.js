@@ -21,8 +21,9 @@ export class InventoryLocators {
         this.ClickOnCreate = page.locator('albert-alinventory iframe').contentFrame().locator('//p-button[@class="primary-btn ng-star-inserted"]');
 
         this.clicksearchbox = page.getByRole('searchbox', { name: 'Search' });
-        this.clickonsearchresult = page.getByText('ABCD_939').first();
-        this.clickAddLot = page.locator('albert-alinventory iframe').contentFrame().locator('(//button[contains(@id,"autoFocusButton")])[1]');
+        this.clickonsearchresult = page.locator('//div[contains(@class,"search")]//span').first();
+
+        this.clickAddLot = page.locator('albert-alinventory iframe').contentFrame().getByRole('button', { name: 'Add Lot' }).last();
         this.ClickOnQuantity = page.locator('albert-alinventory iframe').contentFrame().locator('//input[@id="initialQuantity"]');
         this.ClickOnManufacturerLOT = page.locator('albert-alinventory iframe').contentFrame().locator('//input[@id="manufacturerLotNumber"]');
         this.ClickOnstorageLocation = page.locator('albert-alinventory iframe').contentFrame().locator('//input[contains(@id,"autocompletes_Storage Location")]');
@@ -30,16 +31,19 @@ export class InventoryLocators {
         this.ClickOnCost = page.locator('albert-alinventory iframe').contentFrame().locator('#cost');
         this.ClickLotCreate = page.locator('albert-alinventory iframe').contentFrame().locator('(//span[@class="p-button-label ng-star-inserted"])[1]');
 
-        this.clickon3dots = page.locator('albert-alinventory iframe').contentFrame().getByRole('row', { name: '124295-30202 1 Location 10' }).locator('#warringPopupId');
+        this.clickon3dots = page.locator('albert-alinventory iframe').contentFrame().getByRole('row', { name: '125044-31409' }).locator('#warringPopupId');
         this.clickonTransfer = page.locator('albert-alinventory iframe').contentFrame().getByText('Transfer');
         this.clickonStorageLocation = page.locator('albert-alinventory iframe').contentFrame().locator('//input[contains(@id,"autocompletes_Storage Location")]');
-        this.selectStorageLocation = page.locator('albert-alinventory iframe').contentFrame().getByText('SKU100685');
+        this.selectStorageLocation = page.locator('albert-alinventory iframe').contentFrame().getByText('3.129', { exact: true });
+        this.selectSameStorageLocation = page.locator('albert-alinventory iframe').contentFrame().locator('(//div[@class="wordbreak-clip space-normal ng-star-inserted"])[2]');
+
         this.clickonKg = page.locator('albert-alinventory iframe').contentFrame().getByRole('button', { name: 'kg' });
         this.clickonQuantity = page.locator('albert-alinventory iframe').contentFrame().locator('#quantity');
         this.clickontransfersave = page.locator('albert-alinventory iframe').contentFrame().locator('//p-button[@class="primary-btn ng-star-inserted"]');
-        
+
         this.clickonAdjust = page.locator('albert-alinventory iframe').contentFrame().getByText('Adjust');
-        this.clickonADD = page.locator('albert-alinventory iframe').contentFrame().locator('//button[@label="Add"]');
+
+        this.clickonADD = page.locator('albert-alinventory iframe').contentFrame().getByRole('button', { name: 'Add', exact: true });
         this.clickonZERO = page.locator('albert-alinventory iframe').contentFrame().locator('//button[@label="Zero"]');
         this.ClickonSetTo = page.locator('albert-alinventory iframe').contentFrame().locator('//button[@label="Set to"]');
         this.PackSize = page.locator('albert-alinventory iframe').contentFrame().locator('#packSize');
@@ -52,17 +56,13 @@ export class InventoryLocators {
         this.selectlocation = page.locator('albert-alinventory iframe').contentFrame().getByText('Location 1', { exact: true });
         this.clickongram = page.locator('albert-alinventory iframe').contentFrame().locator('//button[@id="grams"]');
         this.clickonlbs = page.locator('albert-alinventory iframe').contentFrame().locator('//button[@id="lbs"]');
-        this.clickhover = page.locator('albert-alinventory iframe').contentFrame().locator("//span[text()='124295-30202']/parent::div/parent::div/parent::td/parent::tr");
-  
-  
-  
 
+        this.transferSuccessMessage = page.getByText('Inventory transferred successfully', { exact: true });
+        this.newstorageLocator = page.locator('albert-alinventory iframe').contentFrame().locator('(//div[@class="wordbreak-clip space-normal ng-star-inserted"])[1]');
     }
 }
 
-//span[text()='124295-30202']/parent::div/parent::div/parent::td/parent::tr
-  
 
 
 
-  
+

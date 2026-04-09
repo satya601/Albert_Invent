@@ -16,7 +16,7 @@
   "type": "commonjs",
   "devDependencies": {
     "@faker-js/faker": "^10.3.0",
-    "@playwright/test": "^1.58.2",
+    "@playwright/test": "^1.59.1",
     "@types/node": "^25.0.3",
     "allure-commandline": "^2.36.0",
     "allure-playwright": "^3.4.5",
