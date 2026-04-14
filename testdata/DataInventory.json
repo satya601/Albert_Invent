@@ -1,0 +1,29 @@
+[
+  {
+    "Inventory": {
+      "inventory1": {
+        "name": "inventory_NNdou",
+        "alias": "silently",
+        "description": "Subvenio acquiro derideo tonsor.",
+        "colorGroup": "pfft",
+        "invStringType1": "follower",
+        "invStringType4": "forenenst",
+        "invStringType7": "actual",
+        "string1": "pace",
+        "string2": "yahoo",
+        "numrule": "6",
+        "options_multi": "petticoat",
+        "mulSelect": "while",
+        "mulSelectMinMax": "hm",
+        "gsloGroup": "midst",
+        "advCtfStrLot1": "indeed",
+        "lot": {
+          "quantity": "88",
+          "lotName": "Lot_qIIP6U",
+          "location": "frightfully",
+          "cost": "60.68"
+        }
+      }
+    }
+  }
+]

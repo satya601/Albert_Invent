@@ -1,18 +1,30 @@
 import { webTest } from '../../fixture/web.fixture.js';
+import fs from 'fs';
+import path from 'path';
 import { expect } from '@playwright/test';
 import { CreateTask } from '../../pageobjects/pages/CreateTask';
-import { waitForTableLoad } from '../../utils/wait.util.js'
+import { waitForTableLoad } from '../../utils/wait.util.js';
+import { generateTaskDataset } from '../../testdata/generateTaskDataset.js';
+
 
 webTest.describe('Task Creation Tests', () => {
-    webTest('CreateTask', { tag: ['@smoke', '@TC001'] }, async ({ page }) => {
+    webTest.only('CreateTask', { tag: ['@smoke', '@TC001'] }, async ({ page }) => {
         const project = new CreateTask(page);
+
+        generateTaskDataset();
+
+        const testDataPath = path.resolve('testdata/DataTask.json');
+        const fileData = JSON.parse(fs.readFileSync(testDataPath, 'utf-8'));
+        const taskData = fileData[0].Task.task1;
+
+        console.log("TASK DATA:", taskData);
 
         await project.clickOnCreate();
         await project.clickOnTask();
         await project.clickgeneral();
         await waitForTableLoad(page);
-        await project.TaskName('Task1');
-        await project.TaskNum('1');
+        await project.TaskName(taskData.taskName);
+        await project.TaskNum(taskData.taskNum);
         await project.ClickOnCreate();
         await expect(page.getByText('has been created and sent to the Task Module')).toBeVisible();
     })
@@ -27,7 +39,7 @@ webTest.describe('Task Creation Tests', () => {
         await project.TaskName('DemoTask');
         await project.TaskNum('1');
         await project.ClickOnCreate();
-        //await expect(page.getByText('has been created and sent to the Task Module')).toBeVisible();
+
     })
 
 

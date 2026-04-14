@@ -23,7 +23,7 @@ export class InventoryLocators {
         this.clicksearchbox = page.getByRole('searchbox', { name: 'Search' });
         this.clickonsearchresult = page.locator('//div[contains(@class,"search")]//span').first();
 
-        this.clickAddLot = page.locator('albert-alinventory iframe').contentFrame().getByRole('button', { name: 'Add Lot' }).last();
+        this.clickAddLot = page.locator('albert-alinventory iframe').contentFrame().getByRole('button', { name: 'Add Lot' });
         this.ClickOnQuantity = page.locator('albert-alinventory iframe').contentFrame().locator('//input[@id="initialQuantity"]');
         this.ClickOnManufacturerLOT = page.locator('albert-alinventory iframe').contentFrame().locator('//input[@id="manufacturerLotNumber"]');
         this.ClickOnstorageLocation = page.locator('albert-alinventory iframe').contentFrame().locator('//input[contains(@id,"autocompletes_Storage Location")]');

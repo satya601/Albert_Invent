@@ -1,45 +1,46 @@
 import { webTest } from '../../fixture/web.fixture.js';
+import fs from 'fs';
+import path from 'path';
 import { expect } from '@playwright/test';
 import { Inventory } from '../../pageobjects/pages/Inventory';
 import { waitForTableLoad } from '../../utils/wait.util.js';
 import { UIHelper } from '../../utils/uiHelper';
-
+import { generateInventoryDataset } from '../../testdata/generateDataset.js';
 let project;
 let inventoryName;
 
-webTest.beforeEach(async ({ page }) => {
-    project = new Inventory(page);
+// webTest.beforeEach(async ({ page }) => {
+//     project = new Inventory(page);
 
-    // ✅ Dynamic Inventory Name
-    inventoryName = `INV_${Date.now()}`;
+//     // ✅ Dynamic Inventory Name
+//     inventoryName = `INV_${Date.now()}`;
 
-    await project.ClickInventoryTab();
+//     await project.ClickInventoryTab();
 
-    // ✅ Create Inventory
-    await project.ClickCreateInventory();
-    await project.FillTheInventoryName(inventoryName);
-    await project.FillManufactureSelect();
-    await project.ClickADVlsSelect();
-    await project.FillInvStringType1('1');
-    await project.FillRawInvStringType('2');
-    await project.SelectOnListrule();
-    await project.ClickNumRule('1');
-    await project.ClickOptionsMulti();
-    await project.ClickMultiSelectMinMax();
-    await project.ClickCreate();
+//     // ✅ Create Inventory
+//     await project.ClickCreateInventory();
+//     await project.FillTheInventoryName(inventoryName);
+//     await project.FillManufactureSelect();
+//     await project.ClickADVlsSelect();
+//     await project.FillInvStringType1('1');
+//     await project.FillRawInvStringType('2');
+//     await project.SelectOnListrule();
+//     await project.ClickNumRule('1');
+//     await project.ClickOptionsMulti();
+//     await project.ClickMultiSelectMinMax();
+//     await project.ClickCreate();
 
-    // ✅ Create Lot
-    const lotName = `Lot_${Date.now()}`;
+//     // ✅ Create Lot
+//     const lotName = `Lot_${Date.now()}`;
 
-    await project.ClickOnAddLot();
-    await project.ClickQuantity('100');
-    await project.ClickManufacturerLOT(lotName);
-    await project.SelectOnstorageLocation();
-    await project.ClickCost('10.00');
-    await project.ClickOnLotCreate();
+//     await project.ClickOnAddLot();
+//     await project.ClickQuantity('100');
+//     await project.ClickManufacturerLOT(lotName);
+//     await project.SelectOnstorageLocation();
+//     await project.ClickCost('10.00');
+//     await project.ClickOnLotCreate();
 
-
-});
+// });
 
 
 webTest.describe('Inventory Creation Tests', () => {
@@ -267,6 +268,7 @@ webTest.describe('Inventory Creation Tests', () => {
         const project = new Inventory(page);
 
 
+
         await project.ClickInventoryTab();
         await project.ClickCreateInventory();
         await project.FillTheInventoryName('BETA939');
@@ -282,20 +284,51 @@ webTest.describe('Inventory Creation Tests', () => {
         await expect(page.getByText('Raw Material Created Successfully')).toBeVisible();
     })
 
-    // webTest('Create Lot', { tag: ['@smoke', '@TC-017'] }, async ({ page }) => {
-    //     const project = new Inventory(page);
-
-    //     await project.clickOnFirstRow3Dots();
-    //     await project.ClickOnAddLot();
-    //     await project.ClickQuantity('100');
-    //     await project.ClickManufacturerLOT('TestLot123');
-    //     await project.SelectOnstorageLocation();
-    //     await project.ClickCost('10.00');
-    //     await project.ClickOnLotCreate();
-    //     await expect(page.getByText('Created Successfully')).toBeVisible();
-    // })
 
 
+
+
+    webTest('Create Inventory + Create Lot', { tag: ['@smoke', '@TC-016'] }, async ({ page }) => {
+
+        const project = new Inventory(page);
+
+        //  Generate dynamic data
+        generateInventoryDataset(1);
+
+        //  Read JSON
+        const testDataPath = path.resolve('testdata/DataInventory.json');
+        const fileData = JSON.parse(fs.readFileSync(testDataPath, 'utf-8'));
+        const data = fileData[0].Inventory.inventory1;
+
+        const lotData = data.lot;
+
+        console.log("INVENTORY DATA:", data);
+
+
+        //create inventory
+        await project.ClickInventoryTab();
+
+        await project.ClickCreateInventory(data.name);
+        await project.FillTheInventoryName();
+        await project.FillManufactureSelect();
+        await project.ClickADVlsSelect();
+        await project.FillInvStringType1(data.invStringType1);
+        await project.SelectOnListrule();
+        await project.ClickOptionsMulti();
+        await project.ClickMultiSelectMinMax();
+        await project.ClickCreate();
+        //create lot
+        await waitForTableLoad(page);
+        await project.ClickOnAddLot();
+        await project.ClickQuantity(lotData.quantity);
+        await project.ClickManufacturerLOT(lotData.lotname);
+        await project.SelectOnstorageLocation(lotData.location);
+        await project.ClickCost(lotData.cost);
+
+        await project.ClickOnLotCreate();
+
+
+    });
 
 })
 

@@ -17,7 +17,7 @@ export class Inventory {
         await this.locators.CreateInventory.click();
     }
 
-    async FillTheInventoryName(text) {
+    async FillTheInventoryName(text = "Default_Inventory") {
         await this.locators.FillInventoryName.click();
         await this.locators.FillInventoryName.fill(text);
     }
@@ -27,14 +27,10 @@ export class Inventory {
         await this.locators.ManufactureClick.click();
     }
 
-
-
     async ClickADVlsSelect() {
         await this.locators.ADVlsSelect.click();
         await this.locators.ADVlsSelectClick.click();
     }
-
-
 
     async FillInvStringType1(value) {
         await this.locators.InvStringType1.click();
@@ -64,8 +60,6 @@ export class Inventory {
         await this.locators.SelectOnOptionMulti.click();
     }
 
-
-
     async ClickMultiSelectMinMax() {
         await this.locators.MultiSelectMinMax.click();
         await this.locators.Multioption1.click();
@@ -77,8 +71,6 @@ export class Inventory {
         await this.locators.ClickOnCreate.click();
     }
 
-
-
     async ClickOnAddLot() {
         await this.locators.clickAddLot.click();
     }
@@ -87,6 +79,7 @@ export class Inventory {
         await this.locators.ClickOnQuantity.click();
         await this.locators.ClickOnQuantity.fill(value);
     }
+
 
     async ClickManufacturerLOT(value) {
         await this.locators.ClickOnManufacturerLOT.click();
@@ -108,8 +101,6 @@ export class Inventory {
         await this.locators.ClickLotCreate.click();
     }
 
-
-
     async ClickOn3dots() {
 
         await this.locators.clickon3dots.click();
@@ -126,8 +117,6 @@ export class Inventory {
     async SelectSameStorageLocation() {
         await this.locators.selectSameStorageLocation.click();
     }
-
-
 
     async SelectStorageLocation() {
         await this.locators.selectStorageLocation.click();
@@ -185,7 +174,6 @@ export class Inventory {
     async clickstorageLOCATION() {
         await this.locators.StorageLocationSelect001.click();
     }
-
 
 
     async clickOnDropDown() {
@@ -255,12 +243,19 @@ export class Inventory {
         await threeDots.click({ force: true });
     }
 
+    // async ClickOnAddLot() {
+
+    //     const frame = this.page.frameLocator('albert-alinventory iframe').last();   // ✅ correct iframe select
+
+    //     await frame.getByRole('button', { name: 'Add Lot' }).waitFor({ state: 'visible' });
+    //     await frame.getByRole('button', { name: 'Add Lot' }).click()
+    // }
+
     async ClickOnAddLot() {
-
-        const frame = this.page.frameLocator('albert-alinventory iframe').last();   // ✅ correct iframe select
-
-        await frame.getByRole('button', { name: 'Add Lot' }).waitFor({ state: 'visible' });
-        await frame.getByRole('button', { name: 'Add Lot' }).click();
+        const frame = this.getFrame();
+        const addLotBtn = frame.getByRole('button', { name: 'Add Lot' });
+        await addLotBtn.waitFor({ state: 'visible', timeout: 20000 });
+        await addLotBtn.click();
     }
 
     async handlePrintDialog() {

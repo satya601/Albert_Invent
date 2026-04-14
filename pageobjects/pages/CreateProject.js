@@ -20,7 +20,7 @@ export class CreateProject {
 
     async enterProNumber(value) {
         await this.locators.proNumberInput.click();
-        await this.locators.proNumberInput.fill(value);
+        await this.locators.proNumberInput.fill(String(value));
     }
 
     async selectTasValues1() {
@@ -48,10 +48,6 @@ export class CreateProject {
     async clickcreate() {
         await this.locators.create.click();
     }
-
-
-
-
 
     async clickOnProject() {
         await this.locators.projectTabLink.click();
